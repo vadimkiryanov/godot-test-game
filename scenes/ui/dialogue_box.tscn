@@ -11,7 +11,10 @@ border_width_right = 4
 border_width_bottom = 4
 border_color = Color(1, 1, 1, 1)
 
-[node name="DialogueBox" type="Control"]
+[node name="DialogueUI" type="CanvasLayer"]
+layer = 10
+
+[node name="DialogueBox" type="Control" parent="."]
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -24,7 +27,7 @@ grow_vertical = 0
 mouse_filter = 2
 script = ExtResource("1_box")
 
-[node name="Panel" type="Panel" parent="."]
+[node name="Panel" type="Panel" parent="DialogueBox"]
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
@@ -32,7 +35,7 @@ grow_vertical = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
 
-[node name="Text" type="Label" parent="Panel"]
+[node name="Text" type="Label" parent="DialogueBox/Panel"]
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 22.0
@@ -48,7 +51,7 @@ text = "* ..."
 vertical_alignment = 0
 autowrap_mode = 3
 
-[node name="Arrow" type="Control" parent="Panel"]
+[node name="Arrow" type="Control" parent="DialogueBox/Panel"]
 anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
@@ -62,7 +65,7 @@ grow_vertical = 0
 mouse_filter = 2
 script = ExtResource("2_arrow")
 
-[node name="Speaker" type="Label" parent="."]
+[node name="Speaker" type="Label" parent="DialogueBox"]
 anchor_right = 1.0
 offset_left = 26.0
 offset_top = -32.0

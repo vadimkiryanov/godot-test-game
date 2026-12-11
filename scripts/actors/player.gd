@@ -33,6 +33,7 @@ var _step_up: bool = false
 
 
 func _ready() -> void:
+	add_to_group(&"player")
 	_sprite_base_y = _sprite.position.y
 	GameManager.register_player(self)
 	_apply_facing()

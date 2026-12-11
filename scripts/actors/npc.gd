@@ -21,6 +21,10 @@ extends StaticBody2D
 @export var flip_sprite: bool = false
 ## Optional sprite override, so one scene can back several different NPCs.
 @export var sprite_texture: Texture2D = null
+## When set, "already talked to" is remembered in [code]GameManager.flags[/code]
+## under this name, so the NPC still greets you briefly after you leave the
+## room and come back.
+@export var remember_flag: StringName = &""
 
 var has_talked: bool = false
 
@@ -32,6 +36,8 @@ var _bob_time: float = 0.0
 
 func _ready() -> void:
 	add_to_group(&"interactable")
+	if remember_flag != &"" and GameManager.has_flag(remember_flag):
+		has_talked = true
 	if sprite_texture != null:
 		_sprite.texture = sprite_texture
 	_sprite.flip_h = flip_sprite
@@ -43,7 +49,8 @@ func _process(delta: float) -> void:
 	if is_zero_approx(bob_height):
 		return
 	_bob_time += delta * bob_speed
-	var wave: float = absf(sin(_bob_time)) if bob_is_hop else absf(sin(_bob_time))
+	# A hop only goes up; a sway floats both ways.
+	var wave: float = absf(sin(_bob_time)) if bob_is_hop else sin(_bob_time)
 	_sprite.position.y = _sprite_base_y - wave * bob_height
 
 
@@ -62,5 +69,7 @@ func interact(talker: Node2D) -> bool:
 		push_warning("Npc '%s' found no dialogue box in group 'dialogue_box'." % name)
 		return false
 	has_talked = true
+	if remember_flag != &"":
+		GameManager.set_flag(remember_flag)
 	(box as DialogueBox).start(speaker_name, lines)
 	return true

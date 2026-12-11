@@ -1,0 +1,105 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/room.gd" id="1_room"]
+[ext_resource type="Texture2D" path="res://assets/generated/cave_entrance.png" id="2_bg"]
+[ext_resource type="PackedScene" path="res://scenes/actors/player.tscn" id="3_player"]
+[ext_resource type="PackedScene" path="res://scenes/actors/npc.tscn" id="4_npc"]
+[ext_resource type="Texture2D" path="res://assets/generated/npc_ghost.png" id="5_ghost"]
+[ext_resource type="Texture2D" path="res://assets/generated/npc_sign.png" id="6_sign"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/cave_theme.ogg" id="7_music"]
+[ext_resource type="PackedScene" path="res://scenes/world/door.tscn" id="8_door"]
+[ext_resource type="Script" path="res://scripts/world/spawn_point.gd" id="9_spawn"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_top"]
+size = Vector2(640, 155)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_side"]
+size = Vector2(20, 480)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bottom_left"]
+size = Vector2(264, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bottom_right"]
+size = Vector2(268, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_passage_back"]
+size = Vector2(109, 8)
+
+[node name="CaveEntrance" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("1_room")
+music = ExtResource("7_music")
+music_volume_db = -13.0
+default_spawn = &"FromRuins"
+
+[node name="Background" type="Sprite2D" parent="."]
+z_index = -1
+centered = false
+texture = ExtResource("2_bg")
+
+[node name="Walls" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Top" type="CollisionShape2D" parent="Walls"]
+position = Vector2(320, 77)
+shape = SubResource("RectangleShape2D_top")
+
+[node name="Left" type="CollisionShape2D" parent="Walls"]
+position = Vector2(10, 240)
+shape = SubResource("RectangleShape2D_side")
+
+[node name="Right" type="CollisionShape2D" parent="Walls"]
+position = Vector2(630, 240)
+shape = SubResource("RectangleShape2D_side")
+
+[node name="BottomLeft" type="CollisionShape2D" parent="Walls"]
+position = Vector2(132, 470)
+shape = SubResource("RectangleShape2D_bottom_left")
+
+[node name="BottomRight" type="CollisionShape2D" parent="Walls"]
+position = Vector2(507, 470)
+shape = SubResource("RectangleShape2D_bottom_right")
+
+[node name="PassageBack" type="CollisionShape2D" parent="Walls"]
+position = Vector2(318, 476)
+shape = SubResource("RectangleShape2D_passage_back")
+
+[node name="DoorToRuins" parent="." instance=ExtResource("8_door")]
+position = Vector2(318, 447)
+area_size = Vector2(109, 65)
+target_scene = "res://scenes/main/Main.tscn"
+target_spawn = &"FromCave"
+required_direction = Vector2(0, 1)
+
+[node name="DoorDarkCave" parent="." instance=ExtResource("8_door")]
+position = Vector2(330, 168)
+area_size = Vector2(190, 45)
+required_direction = Vector2(0, -1)
+locked = true
+locked_lines = PackedStringArray("* Здесь так темно, что ты не видишь\n* даже собственных рук.", "* Нужно чем-то осветить путь.\n* Может, кто-нибудь поблизости знает как.")
+
+[node name="SpawnFromRuins" type="Marker2D" parent="."]
+position = Vector2(318, 400)
+script = ExtResource("9_spawn")
+spawn_name = &"FromRuins"
+
+[node name="Sign" parent="." instance=ExtResource("4_npc")]
+position = Vector2(243, 427)
+speaker_name = ""
+first_lines = PackedStringArray("* ПЕЩЕРА ВПЕРЕДИ.\n* А за ней — дорога домой.", "* (Табличка выглядит очень старой.)")
+repeat_lines = PackedStringArray("* (Больше на табличке ничего нет.)")
+bob_height = 0.0
+sprite_texture = ExtResource("6_sign")
+
+[node name="Ghost" parent="." instance=ExtResource("4_npc")]
+position = Vector2(452, 330)
+speaker_name = "Призрак"
+first_lines = PackedStringArray("* Ой. Привет.\n* Я тут просто… существую.", "* Ты первый, кто зашёл так далеко\n* за последние сто лет.", "* Дальше — пещера. Она совсем тёмная.\n* Мы, призраки, видим в темноте.\n* А тебе понадобится свет.")
+repeat_lines = PackedStringArray("* Всё ещё темно. Всё ещё жутко.\n* Всё ещё я.")
+bob_height = 5.0
+bob_speed = 1.1
+sprite_texture = ExtResource("5_ghost")
+
+[node name="Player" parent="." instance=ExtResource("3_player")]
+position = Vector2(318, 400)
