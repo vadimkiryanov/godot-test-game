@@ -1,0 +1,86 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://scripts/main/main.gd" id="1_main"]
+[ext_resource type="Texture2D" path="res://assets/generated/ruins_first_room.png" id="2_bg"]
+[ext_resource type="PackedScene" path="res://scenes/actors/player.tscn" id="3_player"]
+[ext_resource type="PackedScene" path="res://scenes/actors/npc.tscn" id="4_npc"]
+[ext_resource type="PackedScene" path="res://scenes/ui/dialogue_box.tscn" id="5_box"]
+[ext_resource type="Texture2D" path="res://assets/generated/npc_flower.png" id="6_flower"]
+[ext_resource type="Texture2D" path="res://assets/generated/npc_froggit.png" id="7_froggit"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_top"]
+size = Vector2(640, 150)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_side"]
+size = Vector2(16, 480)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bottom"]
+size = Vector2(640, 20)
+
+[node name="Main" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("1_main")
+
+[node name="Background" type="Sprite2D" parent="."]
+z_index = -1
+centered = false
+texture = ExtResource("2_bg")
+
+[node name="Walls" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Top" type="CollisionShape2D" parent="Walls"]
+position = Vector2(320, 75)
+shape = SubResource("RectangleShape2D_top")
+
+[node name="Left" type="CollisionShape2D" parent="Walls"]
+position = Vector2(8, 240)
+shape = SubResource("RectangleShape2D_side")
+
+[node name="Right" type="CollisionShape2D" parent="Walls"]
+position = Vector2(632, 240)
+shape = SubResource("RectangleShape2D_side")
+
+[node name="Bottom" type="CollisionShape2D" parent="Walls"]
+position = Vector2(320, 470)
+shape = SubResource("RectangleShape2D_bottom")
+
+[node name="Flower" parent="." instance=ExtResource("4_npc")]
+position = Vector2(82, 432)
+speaker_name = "Цветок"
+first_lines = PackedStringArray("* Привет! Я Цветок.\n* Цветок по имени Цветок.", "* Ты тут новенький, да?\n* Не бойся, я почти безобидный.", "* Видишь полоску под моими словами?\n* Это подсказка, что можно жать дальше.")
+repeat_lines = PackedStringArray("* Цветы не умеют ходить.\n* Зато умеют болтать. Тоже неплохо.")
+bob_height = 3.0
+bob_speed = 1.6
+sprite_texture = ExtResource("6_flower")
+
+[node name="Froggit" parent="." instance=ExtResource("4_npc")]
+position = Vector2(432, 322)
+speaker_name = "Фроггит"
+first_lines = PackedStringArray("* Ква. (Фроггит смотрит на тебя\n* с уважением.)", "* Ква-ква. (Кажется, он говорит:\n* «Дальше темно, будь осторожен».)", "* Ква. (Он явно доволен собой.)")
+repeat_lines = PackedStringArray("* Ква. (Больше он ничего\n* сказать не может.)")
+bob_height = 5.0
+bob_speed = 2.6
+bob_is_hop = true
+sprite_texture = ExtResource("7_froggit")
+
+[node name="Player" parent="." instance=ExtResource("3_player")]
+position = Vector2(158, 424)
+
+[node name="UI" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="DialogueBox" parent="UI" instance=ExtResource("5_box")]
+
+[node name="Hint" type="Label" parent="UI"]
+anchor_right = 1.0
+offset_top = 158.0
+offset_right = 0.0
+offset_bottom = 184.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.75)
+theme_override_font_sizes/font_size = 15
+text = "WASD / стрелки — идти    E или Z — поговорить    Esc — выход"
+horizontal_alignment = 1

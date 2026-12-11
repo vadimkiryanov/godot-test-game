@@ -1,0 +1,11 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# Local editor / service addons (not part of the game repo)
+addons/
+.ziva/
+
+# Export presets output (if generated locally)
+build/
+exports/
